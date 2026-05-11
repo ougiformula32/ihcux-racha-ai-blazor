@@ -1,0 +1,121 @@
+@page "/dashboard"
+
+@using RachaAiBlazor.Models
+@using RachaAiBlazor.Components 
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold">
+            Olá, Daniel! 👋
+        </h2>
+
+        <button class="btn btn-primary rounded-pill">
+            Novo Gasto
+        </button>
+
+    </div>
+
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card bg-primary text-white border-0 shadow-sm">
+                <div class="card-body">
+                    <small>Saldo Geral</small>
+                    <h3>R$ 798,60</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <small>A Receber</small>
+                    <h3 class="text-success">
+                        R$ 1285,00
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <small>A Pagar</small>
+                    <h3 class="text-danger">
+                        R$ 486,40
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mb-4">
+
+        <input
+            type="text"
+            class="form-control"
+            placeholder="Buscar grupo..."
+            @bind="busca"
+            @bind:event="oninput" />
+
+    </div>
+
+    <h6 class="text-uppercase text-muted mb-3">
+        Seus grupos ativos
+    </h6>
+
+    @if (GruposFiltrados.Any())
+    {
+        @foreach (var grupo in GruposFiltrados)
+        {
+            <GrupoCard Grupo="grupo" />
+        }
+    }
+    else
+    {
+        <div class="alert alert-secondary">
+            Você ainda não participa de nenhum grupo.
+        </div>
+    }
+
+</div>
+
+@code {
+
+    private string busca = string.Empty;
+
+    private List<Grupo> grupos = new()
+    {
+        new Grupo
+        {
+            Nome = "República Central",
+            Categoria = "Casa",
+            ValorPendente = 450.50m,
+            NoVermelho = true
+        },
+
+        new Grupo
+        {
+            Nome = "Churrasco de Domingo",
+            Categoria = "Lazer",
+            ValorPendente = 85m,
+            NoVermelho = false
+        },
+
+        new Grupo
+        {
+            Nome = "Netflix & Internet",
+            Categoria = "Contas",
+            ValorPendente = 35.90m,
+            NoVermelho = true
+        }
+    };
+
+    private IEnumerable<Grupo> GruposFiltrados =>
+        grupos.Where(g =>
+            g.Nome.Contains(busca, StringComparison.OrdinalIgnoreCase)
+            || g.Categoria.Contains(busca, StringComparison.OrdinalIgnoreCase));
+}
